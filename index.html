@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استعلام الإجازات المرضية</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label, input, button {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            background: #0072bc;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef;
+            border-radius: 6px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>استعلام الإجازات المرضية</h2>
+
+    <label for="serviceId">رمز الخدمة</label>
+    <input type="text" id="serviceId" placeholder="أدخل رمز الخدمة">
+
+    <label for="idNumber">رقم الهوية / الإقامة</label>
+    <input type="text" id="idNumber" placeholder="أدخل رقم الهوية">
+
+    <button onclick="showResult()">استعلام</button>
+    
+    <div class="result" id="resultBox">
+        <p><strong>الإسم:</strong> <span id="resName">—</span></p>
+        <p><strong>تاريخ تقرير إصدار الإجازة:</strong> <span id="resDate">—</span></p>
+        <p><strong>تبدأ من:</strong> <span id="resFrom">—</span></p>
+        <p><strong>حتى:</strong> <span id="resTo">—</span></p>
+        <p><strong>المدة بالأيام:</strong> <span id="resDays">—</span></p>
+        <p><strong>اسم الطبيب:</strong> <span id="resDoctor">—</span></p>
+        <p><strong>المسمى الوظيفي:</strong> <span id="resJob">—</span></p>
+        <button onclick="resetForm()">استعلام جديد</button>
+    </div>
+
+</div>
+
+<script>
+    function showResult() {
+        // بيانات وهمية للتجربة
+        document.getElementById("resName").innerText = "محمد علي أحمد";
+        document.getElementById("resDate").innerText = "01-02-2025";
+        document.getElementById("resFrom").innerText = "01-02-2025";
+        document.getElementById("resTo").innerText = "02-02-2025";
+        document.getElementById("resDays").innerText = "1";
+        document.getElementById("resDoctor").innerText = "د. خالد بن سعيد";
+        document.getElementById("resJob").innerText = "طب عام";
+        
+        document.getElementById("resultBox").style.display = "block";
+    }
+
+    function resetForm() {
+        document.getElementById("resultBox").style.display = "none";
+        document.getElementById("serviceId").value = "";
+        document.getElementById("idNumber").value = "";
+    }
+</script>
+
+</body>
+</html>
